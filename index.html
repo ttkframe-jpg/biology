@@ -6,155 +6,77 @@
   <title>ติวเตอร์พี่เฟรม | รวมลิงก์สำคัญ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       font-family: 'Prompt', sans-serif;
-      background: linear-gradient(135deg, #f0f4f8 0%, #e2ebf0 100%);
-      color: #2d3748;
+      background: linear-gradient(145deg, #0f172a 0%, #1e3a5f 50%, #0f4c75 100%);
+      background-attachment: fixed;
+      color: #1e293b;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 48px 20px;
+      padding: 36px 16px 48px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* แสงพื้นหลังละมุนๆ */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    body::before {
+      width: 300px;
+      height: 300px;
+      background: rgba(56, 189, 248, 0.25);
+      top: -60px;
+      left: -60px;
+    }
+    body::after {
+      width: 280px;
+      height: 280px;
+      background: rgba(45, 212, 191, 0.2);
+      bottom: -40px;
+      right: -60px;
     }
 
     .container {
       width: 100%;
-      max-width: 480px;
+      max-width: 460px;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.6s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* การ์ดโปรไฟล์ */
+    .profile-card {
       text-align: center;
+      margin-bottom: 24px;
+      color: #ffffff;
     }
 
-    /* ส่วนโปรไฟล์ */
-    .profile-pic {
-      width: 104px;
-      height: 104px;
+    .avatar-wrap {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      padding: 4px;
       border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid #ffffff;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-      margin-bottom: 16px;
-      background-color: #cbd5e0;
-    }
-
-    .title {
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: #1a202c;
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
-      font-size: 0.95rem;
-      font-weight: 300;
-      color: #4a5568;
-      margin-bottom: 32px;
-      line-height: 1.5;
-    }
-
-    /* ส่วนรายการปุ่มลิงก์ */
-    .links {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .link-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: #ffffff;
-      color: #2d3748;
-      text-decoration: none;
-      padding: 16px 24px;
-      border-radius: 14px;
-      font-size: 1rem;
-      font-weight: 500;
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-      transition: all 0.22s ease;
-    }
-
-    .link-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.09);
-      background-color: #2b6cb0;
-      color: #ffffff;
-    }
-
-    .link-btn:active {
-      transform: translateY(0);
-    }
-
-    /* ปุ่มเน้นพิเศษ (Highlight) */
-    .link-btn.highlight {
-      background-color: #2b6cb0;
-      color: #ffffff;
-    }
-
-    .link-btn.highlight:hover {
-      background-color: #2c5282;
-    }
-
-    /* ส่วนท้าย */
-    .footer {
-      margin-top: 40px;
-      font-size: 0.8rem;
-      color: #718096;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="container">
-    <!-- 1. เปลี่ยนลิงก์รูปโปรไฟล์ตรง src="" -->
-    <img 
-      src="https://via.placeholder.com/150" 
-      alt="รูปโปรไฟล์" 
-      class="profile-pic"
-    >
-
-    <!-- 2. เปลี่ยนชื่อและคำอธิบาย -->
-    <h1 class="title">ติวเตอร์พี่เฟรม</h1>
-    <p class="subtitle">รวมลิงก์เช็คสถานะคอร์ส ตารางสอน และรายละเอียดการเรียน</p>
-
-    <!-- 3. แก้ไขลิงก์และข้อความบนปุ่มตรงนี้ -->
-    <div class="links">
-      <a href="https://script.google.com/macros/s/AKfycbwqN1mzp0wrKtP0hlBFTkABsLVB7BF_btUDFLTxzEepUCDexihej46NoKD0fA-Ko0Gb/exec" target="_blank" class="link-btn highlight">
-        🔍 เช็คสถานะคอร์ส / เวลาเรียน
-      </a>
-
-      <a href="https://drive.google.com/file/d/13PHnXsxne80ZI-phoRJfcn_RBGU140pd/view?usp=drivesdk" target="_blank" class="link-btn">
-        📅 ตารางสอนเปิดเทอม
-      </a>
-
-      <a href="https://drive.google.com/file/d/1XXKg2U3W6hXr0grCeJ-R_VxjpOWlfmKc/view?usp=drivesdk" target="_blank" class="link-btn">
-        📋 รายละเอียดคอร์สและค่าเรียนมัธยมต้น
-      </a>
-
-      <a href="https://drive.google.com/file/d/1Ewj372c3geQ9yRKOfvx84miacN-5u6Sb/view?usp=drivesdk" target="_blank" class="link-btn">
-        📋 รายละเอียดคอร์สและค่าเรียนมัธยมปลาย
-      </a>
-
-      <a href="https://line.me/ti/p/Ia8PUSRAUG" target="_blank" class="link-btn">
-        💬 ติดต่อสอบถามทาง LINE
-      </a>
-
-      <a href="https://drive.google.com/file/d/1Suy3eAPoyyvnXHwRy18omq3mM7gRnZwI/view?usp=drivesdk" target="_blank" class="link-btn">
-        💸 ชำระเงิน พร้อมเพย์ 0864684919 หรือ คิวอาร์โค้ดที่ลิงก์นี้
-      </a>
-    </div>
-
-    <div class="footer">
-      © 2026 ติวเตอร์พี่เฟรม
-    </div>
-  </div>
-
-</body>
-</html>
+      background: linear-gradient(135deg, #38bdf8, #2
